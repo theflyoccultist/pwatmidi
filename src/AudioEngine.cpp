@@ -6,14 +6,14 @@ const struct pw_stream_events AudioEngine::stream_events = {
     .process = on_process,
 };
 
-AudioEngine::AudioEngine(AudioState &state)
+AudioEngine::AudioEngine(SpscQueue<256> &audioQueue, AudioState &state)
     : loop_(pw_main_loop_new(nullptr)),
       stream_(
           pw_stream_new_simple(pw_main_loop_get_loop(loop_), "audio-src",
                                pw_properties_new(PW_KEY_MEDIA_TYPE, "Audio", PW_KEY_MEDIA_CATEGORY,
                                                  "Playback", PW_KEY_MEDIA_ROLE, "Music", nullptr),
                                &stream_events, this)),
-      state_(state) {
+      audioQueue_(audioQueue), state_(state) {
 
     auto info = SPA_AUDIO_INFO_RAW_INIT(.format = SPA_AUDIO_FORMAT_S16, .rate = DEFAULT_RATE,
                                         .channels = DEFAULT_CHANNELS);

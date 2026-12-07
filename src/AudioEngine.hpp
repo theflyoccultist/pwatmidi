@@ -2,6 +2,7 @@
 
 #include <array>
 #include "AudioState.hpp"
+#include "EventQueue.hpp"
 
 #include <spa/param/audio/format-utils.h>
 
@@ -11,7 +12,7 @@ constexpr double M_PI_M2(M_PI + M_PI);
 
 class AudioEngine {
   public:
-    explicit AudioEngine(AudioState &state);
+    explicit AudioEngine(SpscQueue<256> &audioQueue, AudioState &state);
     ~AudioEngine();
 
     void run();
@@ -30,6 +31,7 @@ class AudioEngine {
     pw_main_loop *loop_ = nullptr;
     pw_stream *stream_ = nullptr;
     double accumulator_{};
+    SpscQueue<256> &audioQueue_;
     AudioState &state_;
 
     std::array<const struct spa_pod *, 1> params{};

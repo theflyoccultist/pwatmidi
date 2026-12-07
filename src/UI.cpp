@@ -6,7 +6,7 @@
 #include <vector>
 #include "Scale.hpp"
 
-UI::UI(AudioState &state) : state_(state) {
+UI::UI(SpscQueue<256> &audioQueue, AudioState &state) : audioQueue_(audioQueue), state_(state) {
     initscr();            /* initialize the curses library */
     cbreak();             /* take input chars one at a time, no wait for \n */
     noecho();             /* no echo input */
