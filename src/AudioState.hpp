@@ -4,7 +4,7 @@
 constexpr int DEFAULT_RATE = 44100;
 constexpr int DEFAULT_CHANNELS = 2;
 
-constexpr float NOTE_DURATION_SEC = 0.5f;
+constexpr float NOTE_DURATION_SEC = 5.5f;
 constexpr uint32_t DURATION_SAMPLES = static_cast<uint32_t>(DEFAULT_RATE * NOTE_DURATION_SEC);
 
 struct AudioState {

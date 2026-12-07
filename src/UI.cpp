@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
-#include <cstdio>
+#include <format>
 #include <string>
 #include <vector>
 #include "Scale.hpp"
@@ -65,22 +65,6 @@ void UI::run() {
         draw();
 
         if (e.type == SDL_EVENT_KEY_DOWN) {
-            char buffer[512];
-            snprintf(buffer, sizeof(buffer),
-                     "=== PipeWire Controller ===\n"
-                     "Volume:   [%.2f]\n"
-                     "Frequency: [%.1f Hz]\n"
-                     "Controls: Up/Down (Vol), Left/Right (-/+ Octave), F3 (Mute), \n"
-                     "F5/F6 (-/+ Switch Scale), F7/F8 (Transpose -/+ 1 Semitone), Esc (Quit)\n"
-                     "Current Note: [%s%d]\n"
-                     "Scale: [%s %s]\n"
-                     "Mute Button: [%s]\n",
-                     state_.vol.load(), state_.freq.load(),
-                     scl::base_notes[current_scale[key]].c_str(), target_octave,
-                     scl::base_notes[current_scale[0]].c_str(), scl::display_scale(scale),
-                     muted ? "PRESSED" : "UNPRESSED");
-
-            setText(buffer);
             SDL_Keycode ch = e.key.key;
             switch (ch) {
 
@@ -132,6 +116,29 @@ void UI::run() {
                 break;
 
             case SDLK_A ... SDLK_Z: {
+                std::string buffer =
+                    "=== PipeWire Controller ===\n"
+                    "Volume:   [" +
+                    std::format("{:.2f}", state_.vol.load()) +
+                    "]\n"
+                    "Frequency: [" +
+                    std::format("{:.1f}", state_.freq.load()) +
+                    "Hz]\n"
+                    "Controls: Up/Down (Vol), Left/Right "
+                    "(-/+ Octave), F3 (Mute), \n"
+                    "F5/F6 (-/+ Switch Scale), F7/F8 "
+                    "(Transpose -/+ 1 Semitone), Esc "
+                    "(Quit)\n"
+                    "Current Note: [" +
+                    scl::base_notes[current_scale[key]] + std::to_string(target_octave) +
+                    "]\n"
+                    "Scale: [" +
+                    scl::base_notes[current_scale[0]] + " " + scl::display_scale(scale) +
+                    "]\n"
+                    "Mute Button: [" +
+                    (muted ? "PRESSED" : "UNPRESSED") + "]\n";
+
+                setText(buffer);
                 if (!muted) {
                     key = (ch % num_of_notes_in_octave);
                     int octave_shift = target_octave - BASE_OCTAVE;
