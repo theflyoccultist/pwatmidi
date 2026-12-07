@@ -75,6 +75,9 @@ void UI::run() {
             break;
         }
 
+        case KEY_F(10): {
+        }
+
         case KEY_F(12):
             // Quit
             running = false;
@@ -85,11 +88,9 @@ void UI::run() {
             if (!muted) {
                 key = (ch % num_of_notes_in_octave);
                 int octave_shift = target_octave - BASE_OCTAVE;
-                state_.freq.store(scl::base_freqs[current_scale[key]] *
-                                      std::pow(2.0f, octave_shift),
-                                  std::memory_order_relaxed);
-                state_.samples_remaining.store(DURATION_SAMPLES, std::memory_order_relaxed);
-                state_.is_muted.store(false, std::memory_order_relaxed);
+                float frequency =
+                    scl::base_freqs[current_scale[key]] * std::pow(2.0f, octave_shift);
+                state_.request_note(frequency);
             }
             break;
         }

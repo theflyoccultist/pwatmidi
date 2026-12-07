@@ -1,6 +1,6 @@
 #include <cstdlib>
 #include <ncurses.h>
-#include "AudioEngine.hpp"
+#include "AudioState.hpp"
 
 class UI {
   public:
