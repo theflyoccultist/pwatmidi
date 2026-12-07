@@ -1,22 +1,25 @@
 # PwatMIDI
 
-## Terminal Based MIDI Synth
+## MIDI Synth with SDL3 Window Rendering
 
-A small terminal based sketchpad to play and record MIDI, without requiring to open a full DAW.
+A musical sketchpad to record MIDI improvisations, without requiring to open a full DAW.
 
 #### Features:
 
 - MIDI input can either be the computer keyboard or and external keyboard.
 - Record your MIDI track, and save if wanted.
 
-#### Dependencies:
+#### Dependencies (will be handled by Meson during build)
 
 - PipeWire
-- ncurses
+- SDL3
+- SDL3_ttf
 
 #### Building:
 
 ```bash
+mkdir -p subprojects
 meson setup builddir
+meson wrap install sdl3_ttf
 meson compile -C builddir
 ```
